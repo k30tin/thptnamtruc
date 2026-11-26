@@ -1,0 +1,12 @@
+{
+  "name": "thi-dua-ne-nep-thpt-nam-truc",
+  "version": "1.41.0",
+  "description": "Quản lý nề nếp, tính thi đua các lớp và giáo viên chủ nhiệm theo tuần, tháng, học kỳ, năm học. Không cần cài thư viện ngoài.",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node tools/du-lieu-mau.js",
+    "test": "node --test tests/scoring.test.js tests/trichxuat.test.js tests/omr.test.js tests/phieu.test.js"
+  }
+}
