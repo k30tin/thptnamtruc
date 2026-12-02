@@ -1,0 +1,16 @@
+Tesseract.js 5.1.1 (Apache License 2.0) - https://github.com/naptha/tesseract.js
+Tải từ cdn.jsdelivr.net ngày 27/10/2026 theo đồng ý của nhà trường. Dùng để đọc chữ trên ảnh chụp bảng kết quả, chạy trên trình duyệt, không gửi dữ liệu ra ngoài.
+Nguồn:
+ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js
+ https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js
+ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/tesseract-core-lstm.wasm.js
+ https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/tesseract-core-simd-lstm.wasm.js
+ https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz
+SHA-256:
+8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa *tesseract-core-lstm.wasm.js
+ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf *tesseract-core-simd-lstm.wasm.js
+a8e29918d098b2b06e1012bdaeffb4aec0445c5d5654709023e0bd1f442a80e8 *tesseract.min.js
+aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc *worker.min.js
+45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91 *eng.traineddata.gz
+ https://cdn.jsdelivr.net/npm/@tesseract.js-data/vie@1.0.0/4.0.0_best_int/vie.traineddata.gz (tải 02/11/2026 theo đồng ý của nhà trường, dùng đọc họ tên có dấu ở mục Giáo viên chủ nhiệm)
+ SHA-256 vie.traineddata.gz: 2284f610f262a1b19ec8df9f196b9ff6ce38ddb4a66329e998941df4b8961c8d
