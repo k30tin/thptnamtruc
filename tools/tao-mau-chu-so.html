@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Tạo bộ mẫu chữ số viết tay</title></head>
+<body>
+<!-- TẠO public/js/mau-chu-so.json (chạy một lần trên máy Windows có các phông chữ viết tay).
+     Cách chạy: mở thư mục gốc dự án bằng một máy chủ tĩnh (VD: python -m http.server 3560), rồi
+     msedge --headless --disable-gpu --virtual-time-budget=600000 --dump-dom http://localhost:3560/tools/tao-mau-chu-so.html
+     → lấy nội dung thẻ <pre id="out"> ghi vào public/js/mau-chu-so.json. -->
+<pre id="out">dang-tao</pre>
+<script type="module">
+import { dacTrung } from '../public/js/chu-so-viet-tay.js';
+const PHONG = ['Ink Free', 'Segoe Print', 'Segoe Script', 'MV Boli', 'Comic Sans MS', 'Gabriola', 'Lucida Handwriting', 'Bradley Hand ITC', 'Kristen ITC', 'Viner Hand ITC',
+  'Freestyle Script', 'Brush Script MT', 'Mistral', 'Segoe UI', 'Arial', 'Calibri', 'Lucida Calligraphy', 'Monotype Corsiva', 'Tempus Sans ITC', 'Juice ITC', 'Papyrus', 'Pristina', 'Informal Roman', 'Gigi'];
+const coPhong = (f) => { const c = document.createElement('canvas').getContext('2d'); c.font = '40px monospace'; const a = c.measureText('0123456789').width; c.font = `40px "${f}", monospace`; return Math.abs(c.measureText('0123456789').width - a) > 0.5; };
+let hat = 11; const ngauNhien = () => { hat = (hat * 16807) % 2147483647; return hat / 2147483647; };
+const cv = document.createElement('canvas'); cv.width = cv.height = 120; const cx = cv.getContext('2d', { willReadFrequently: true });
+const mau = []; const dung = PHONG.filter(coPhong);
+await document.fonts.ready;
+for (const f of dung) for (let so = 0; so < 10; so++) for (let i = 0; i < 14; i++) {
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#fff'; cx.fillRect(0, 0, 120, 120);
+  const xoay = (ngauNhien() - 0.5) * 0.5; const nghieng = (ngauNhien() - 0.5) * 0.6; const gian = 0.75 + ngauNhien() * 0.5;
+  cx.setTransform(Math.cos(xoay) * gian, Math.sin(xoay), -Math.sin(xoay) + nghieng, Math.cos(xoay), 60, 60);
+  cx.font = `${60 + ((ngauNhien() * 20) | 0)}px "${f}"`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = '#000'; cx.fillText(String(so), 0, 0);
+  const d = dacTrung(cv); if (d) mau.push([so, d.f, d.lo]);
+}
+// Gom còn 40 mẫu đại diện mỗi chữ số (k-means theo cosin)
+const K = 40; const D = 392; const ra = [];
+for (let so = 0; so < 10; so++) {
+  const xs = mau.filter((m) => m[0] === so); let C = []; for (let i = 0; i < K; i++) C.push(Float32Array.from(xs[(ngauNhien() * xs.length) | 0][1]));
+  const gan = new Array(xs.length).fill(0);
+  for (let vong = 0; vong < 12; vong++) {
+    xs.forEach((x, i) => { let b = 0; let bs = -9; C.forEach((c, j) => { let s = 0; for (let k = 0; k < D; k++) s += c[k] * x[1][k]; if (s > bs) { bs = s; b = j; } }); gan[i] = b; });
+    C = C.map((c, j) => { const m = xs.filter((_, i) => gan[i] === j); if (!m.length) return c; const n = new Float32Array(D); m.forEach((x) => { for (let k = 0; k < D; k++) n[k] += x[1][k]; }); let s = 0; for (const v of n) s += v * v; s = Math.sqrt(s) || 1; for (let k = 0; k < D; k++) n[k] /= s; return n; });
+  }
+  C.forEach((c, j) => {
+    const m = xs.filter((_, i) => gan[i] === j); if (!m.length) return;
+    const dem = {}; m.forEach((x) => { dem[x[2]] = (dem[x[2]] || 0) + 1; }); const lo = +Object.entries(dem).sort((a, b) => b[1] - a[1])[0][0];
+    const max = Math.max(...c) || 1; let s = ''; for (let k = 0; k < D; k++) s += String.fromCharCode(Math.round((c[k] / max) * 255));
+    ra.push([so, lo, btoa(s)]);
+  });
+}
+document.getElementById('out').textContent = JSON.stringify({ tao_luc: new Date().toISOString().slice(0, 10), phong: dung.length, so_mau_goc: mau.length, mau: ra });
+</script></body></html>
